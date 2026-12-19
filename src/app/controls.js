@@ -49,10 +49,12 @@ export function createApplicationControls({
   const focusWilkumAfterRestore = () => {
     if (!viewer.isDestroyed()) wilkumNavigator?.showWilkum?.();
   };
-  void styleManager.initialRestorePromise.then(
-    focusWilkumAfterRestore,
-    focusWilkumAfterRestore,
-  );
+  if (wilkumNavigator) {
+    void Promise.resolve(styleManager.initialRestorePromise).then(
+      focusWilkumAfterRestore,
+      focusWilkumAfterRestore,
+    );
+  }
   defer(
     installZoomOutGuard(viewer, {
       subscribeCameraHandoff: (listener) =>
